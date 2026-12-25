@@ -22,7 +22,7 @@ jobs:
           gradle-version: '8.9'
       - name: Build debug APK
         working-directory: src
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx4g" -Dkotlin.daemon.jvmargs="-Xmx2g"
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
